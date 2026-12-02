@@ -34,9 +34,23 @@ export const useAppointmentsStore = defineStore('appointments', () => {
     appointments.value.push(newAppointment)
   }
 
+  // Action: cancel an existing appointment
+  function cancelAppointment(id: string) {
+    // Find the appointment using its unique ID
+    const appointment = appointments.value.find(
+      (item) => item.id === id
+    )
+
+    // Only upcoming appointments can be cancelled
+    if (appointment && appointment.status === 'upcoming') {
+      appointment.status = 'cancelled'
+    }
+  }
+
   // Make state and actions available
   return {
     appointments,
     addAppointment,
+    cancelAppointment,
   }
 })

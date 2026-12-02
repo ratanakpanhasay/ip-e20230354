@@ -94,6 +94,16 @@ onMounted(() => {
         >
           View Doctor Profile
         </RouterLink>
+   
+        <button
+          v-if="appointment.status === 'upcoming'"
+          type="button"
+          class="cancel-button"
+          @click="appointmentsStore.cancelAppointment(appointment.id)"
+        >
+          Cancel Appointment
+        </button>
+
       </article>
     </section>
   </main>
@@ -263,5 +273,24 @@ onMounted(() => {
   .page-heading h1 {
     font-size: 28px;
   }
+
+
+  .cancel-button {
+    padding: 12px 16px;
+    background: white;
+    color: #b42318;
+    border: 1px solid #f5b4b0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cancel-button:hover {
+    background: #fff1f0;
+    border-color: #b42318;
+  }
+
+
 }
 </style>
