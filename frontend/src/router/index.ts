@@ -1,6 +1,6 @@
 
 import { createRouter, createWebHistory } from 'vue-router'
-
+import AuthView from '../views/AuthView.vue'
 import HomeView from '../views/HomeView.vue'
 import DoctorDetailView from '../views/DoctorDetailView.vue'
 import MyAppointmentsView from '../views/MyAppointmentsView.vue'
@@ -36,6 +36,18 @@ const router = createRouter({
       name: 'doctor-availability',
       component: ManageAvailabilityView,
     },
+    {
+      path: '/login',
+      name: 'login',
+      component: AuthView,
+    },
+    {
+      path: '/register',
+      name: 'register',
+      component: AuthView,
+    },
+
+
   ],
 })
 
